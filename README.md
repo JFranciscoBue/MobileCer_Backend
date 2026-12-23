@@ -1,85 +1,173 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# MobileCer – Backend de Gestión de Reparaciones
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+API REST desarrollada para un sistema de gestión y seguimiento de reparaciones de dispositivos electrónicos.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+El backend permite administrar usuarios, órdenes de reparación, evidencias fotográficas y notificaciones, centralizando las operaciones del sistema mediante una arquitectura modular.
 
-## Description
+Proyecto académico colaborativo. Mi participación se centró principalmente en el desarrollo Backend.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Funcionalidades
 
-## Project setup
+### Autenticación y usuarios
+- Registro de usuarios.
+- Inicio de sesión.
+- Autenticación mediante Google OAuth.
+- Gestión y consulta de usuarios.
+- Administración de roles y credenciales.
+
+### Gestión de órdenes
+- Creación de órdenes de reparación.
+- Consulta de órdenes registradas.
+- Búsqueda por identificador.
+- Consulta de órdenes por cliente y técnico.
+- Actualización de órdenes.
+- Inactivación y reactivación de registros.
+
+### Gestión de evidencias
+- Carga de imágenes asociadas a órdenes.
+- Almacenamiento de imágenes mediante Cloudinary.
+- Consulta de evidencias.
+- Eliminación de evidencias y archivos asociados.
+
+### Notificaciones
+- Creación y consulta de notificaciones.
+- Búsqueda por orden o usuario.
+- Reenvío de notificaciones.
+- Eliminación de registros.
+
+### Correos electrónicos
+- Integración con servicio de correo.
+- Envío de notificaciones relacionadas con las órdenes.
+
+## Tecnologías utilizadas
+
+- Node.js
+- NestJS
+- TypeScript
+- PostgreSQL
+- TypeORM
+- JWT
+- Passport
+- Google OAuth
+- Cloudinary
+- Nodemailer / NestJS Mailer
+- Swagger
+
+## Arquitectura
+
+El backend utiliza una arquitectura modular con separación de responsabilidades mediante controladores, servicios, DTOs, entidades y módulos.
+
+Principales módulos:
+
+- `UsersModule`: gestión de usuarios.
+- `OrdersModule`: operaciones sobre órdenes de reparación.
+- `EvidencesModule`: administración de evidencias fotográficas.
+- `AuthModule`: registro, inicio de sesión y autenticación con Google.
+- `NotificationsModule`: gestión y reenvío de notificaciones.
+- `MailModule`: envío de correos electrónicos.
+- `DatabaseModule`: configuración y operaciones de base de datos.
+
+## Documentación de la API
+
+El proyecto incorpora Swagger para visualizar y probar los endpoints disponibles.
+
+Con el servidor iniciado, acceder a:
+
+`http://localhost:3000/api`
+
+## Instalación y ejecución
+
+### Requisitos previos
+
+- Node.js
+- npm
+- PostgreSQL
+- Cuenta de Cloudinary para la gestión de imágenes.
+- Credenciales de Google OAuth si se desea habilitar ese método de autenticación.
+- Configuración de un servicio SMTP para el envío de correos.
+
+### 1. Clonar el repositorio
 
 ```bash
-$ npm install
+git clone https://github.com/JFranciscoBue/MobileCer_Backend.git
+
+cd MobileCer_Backend
 ```
 
-## Compile and run the project
+### 2. Instalar dependencias
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm install
 ```
 
-## Run tests
+### 3. Configurar variables de entorno
+
+Crear un archivo `.env` a partir de `.env-example`.
+
+Completar las variables con credenciales propias y válidas:
+
+```env
+PORT=3000
+
+# PostgreSQL
+DB_DATABASE=nombre_de_base_de_datos
+DB_HOST=localhost
+DB_USER=postgres
+DB_PASSWORD=tu_password
+DB_PORT=5432
+
+# JWT
+JWT_SECRET=replace_with_a_secure_secret
+
+# Cloudinary
+CLOUD_NAME=your_cloud_name
+API_KEY=your_api_key
+API_SECRET=your_api_secret
+
+# Email
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=465
+EMAIL_SECURE=true
+EMAIL_USER=your_email
+EMAIL_PASS=your_app_password
+
+# Google OAuth
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+```
+
+### 4. Iniciar el servidor
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm run start:dev
 ```
 
-## Resources
+El servidor estará disponible en:
 
-Check out a few resources that may come in handy when working with NestJS:
+`http://localhost:3000`
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## Pruebas
 
-## Support
+Ejecutar pruebas unitarias:
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```bash
+npm run test
+```
 
-## Stay in touch
+Ejecutar pruebas end-to-end:
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+```bash
+npm run test:e2e
+```
 
-## License
+Generar reporte de cobertura:
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+```bash
+npm run test:cov
+```
+
+## Autor
+
+Juan Francisco Bue
+
+GitHub: https://github.com/JFranciscoBue
