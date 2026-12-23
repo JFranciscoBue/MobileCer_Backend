@@ -168,6 +168,6 @@ npm run test:cov
 
 ## Autor
 
-Juan Francisco Bue
+Juan Francisco Bue y Oscar Padilla como PRINCIPALES.
 
 GitHub: https://github.com/JFranciscoBue
